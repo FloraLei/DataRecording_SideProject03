@@ -1,0 +1,117 @@
+========================================
+  VIO系统快速参考
+========================================
+
+【硬件连接】
+├─ 双目相机
+│  ├─ 左相机 → /dev/video0
+│  └─ 右相机 → /dev/video6
+└─ IMU传感器
+   └─ WIT IMU → /dev/ttyUSB0 (9600 baud)
+
+【快速启动】
+$ ./run_vio.sh
+
+【运行模式】
+1. 简化演示模式（立即可用）
+   - 特征匹配可视化
+   - 无需ORB-SLAM3
+
+2. 完整SLAM模式（需安装）
+   - 3D建图
+   - 实时定位
+
+【测试命令】
+$ python3 test_imu.py        # 测试IMU
+$ python3 test_camera.py     # 测试相机
+$ python3 vio_test.py        # 运行VIO
+
+【标定流程】
+1. IMU噪声标定 (10分钟)
+   $ ./run_vio.sh → 选择3
+   → 保持IMU静止600秒
+
+2. 相机标定 (20分钟)
+   $ python3 test_camera.py
+   → 使用棋盘格标定板
+
+3. 更新配置
+   → 编辑 config/stereo_imu.yaml
+
+【按键操作】
+VIO演示模式:
+  s - 保存当前帧
+  r - 重置轨迹
+  q - 退出
+
+【配置文件】
+├─ config.py              # 相机和IMU端口
+├─ config/stereo_imu.yaml # SLAM配置
+└─ config/imu_params.yaml # IMU参数（标定生成）
+
+【重要参数】
+相机:
+  分辨率: 1280x720
+  帧率: 5 FPS
+  基线: 0.1m (10cm)
+
+IMU:
+  协议: WIT (0x55)
+  范围: ±16g, ±2000°/s
+  频率: 50-200 Hz
+
+【故障排查】
+✗ IMU无数据
+  → sudo chmod 666 /dev/ttyUSB0
+  → 检查波特率（9600）
+
+✗ 相机打不开
+  → ls /dev/video*
+  → 更新config.py中的相机ID
+
+✗ 特征匹配少
+  → 改善光照条件
+  → 增加特征点数量
+
+【预期效果】
+简化模式:
+  ✓ 50-200个特征匹配
+  ✓ 5-15 FPS
+  ✓ IMU 50-200 Hz
+
+完整SLAM:
+  ✓ 3D轨迹
+  ✓ 稀疏地图
+  ✓ <1%定位误差
+
+【文件位置】
+程序:
+  vio_test.py               # VIO主程序
+  camera_imu_calibration.py # 标定工具
+  run_vio.sh               # 启动脚本
+
+文档:
+  VIO_QUICKSTART.md        # 详细指南
+  VIO_GUIDE.md            # 完整实施
+  VIO_INTEGRATION_SUMMARY.md # 集成总结
+
+配置:
+  config/stereo_imu.yaml   # SLAM配置
+  config/imu_params.yaml   # IMU参数
+
+【数据保存】
+位置: data/vio_data_YYYYMMDD_HHMMSS/
+内容:
+  ├─ images_left/     # 左相机图像
+  ├─ images_right/    # 右相机图像
+  ├─ imu_data.txt     # IMU数据
+  └─ timestamps.txt   # 时间戳
+
+【获取帮助】
+1. 查看文档: VIO_QUICKSTART.md
+2. 运行测试: test_imu.py, test_camera.py
+3. 检查日志输出
+
+========================================
+版本: VIO v1.0 | 日期: 2025-01-17
+========================================

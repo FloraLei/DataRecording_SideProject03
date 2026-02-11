@@ -1,0 +1,14 @@
+opencv-python>=4.8.0
+mediapipe>=0.10.0
+numpy>=1.24.0
+SpeechRecognition>=3.10.0
+PyAudio>=0.2.13
+pyserial>=3.5  # IMU串口通信
+matplotlib>=3.5.0  # 数据可视化（用于标定）
+Pillow>=10.0.0  # Windows上位机预览UI
+
+# 可选：离线语音识别
+# vosk>=0.3.45
+
+# 可选：其他依赖
+# pyaudio  # 如果使用离线语音识别

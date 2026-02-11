@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+
+# Build artifacts
+build/
+dist/
+*.spec
+
+# Logs
+*.log
+
+# Large datasets / recordings
+rosbag2_*/
+data/
+ros1_imu/
+*.mcap
+
+# Large assets
+ORBvoc.txt
+
+# Generated outputs
+output/
+trajectory_*.png
+mapping_output.log
+
+# OS
+.DS_Store
+Thumbs.db

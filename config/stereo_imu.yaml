@@ -1,0 +1,187 @@
+%YAML:1.0
+
+#--------------------------------------------------------------------------------------------
+# System configuration
+#--------------------------------------------------------------------------------------------
+
+# System type: 0=Monocular, 1=Stereo, 2=RGBD, 3=Monocular-Inertial, 4=Stereo-Inertial
+System.Type: 4  # Stereo-Inertial
+
+#--------------------------------------------------------------------------------------------
+# Camera Parameters (H120 USB Camera @ 1280x720)
+#--------------------------------------------------------------------------------------------
+
+# Camera calibration and distortion parameters (需要通过相机标定获得)
+# 这里提供参考值，请使用实际标定结果替换
+Camera.type: "PinHole"
+
+# Left Camera
+Camera1.fx: 800.0
+Camera1.fy: 800.0
+Camera1.cx: 640.0
+Camera1.cy: 360.0
+
+# Left Camera distortion (k1, k2, p1, p2, k3)
+Camera1.k1: 0.0
+Camera1.k2: 0.0
+Camera1.p1: 0.0
+Camera1.p2: 0.0
+Camera1.k3: 0.0
+
+# Right Camera
+Camera2.fx: 800.0
+Camera2.fy: 800.0
+Camera2.cx: 640.0
+Camera2.cy: 360.0
+
+# Right Camera distortion (k1, k2, p1, p2, k3)
+Camera2.k1: 0.0
+Camera2.k2: 0.0
+Camera2.p1: 0.0
+Camera2.p2: 0.0
+Camera2.k3: 0.0
+
+# Stereo baseline (meters) - 需要实测
+# Config.py中定义为10cm = 0.1m
+Camera.baseline: 0.1
+
+# Stereo Rectification (从双目标定获得)
+# 左相机到右相机的旋转矩阵
+Stereo.R12: !!opencv-matrix
+  rows: 3
+  cols: 3
+  dt: f
+  data: [1.0, 0.0, 0.0,
+         0.0, 1.0, 0.0,
+         0.0, 0.0, 1.0]
+
+# 左相机到右相机的平移向量 (baseline沿x轴)
+Stereo.t12: !!opencv-matrix
+  rows: 3
+  cols: 1
+  dt: f
+  data: [0.1, 0.0, 0.0]
+
+# Camera frames per second
+Camera.fps: 5.0
+
+# Color order of the images (0: BGR, 1: RGB)
+Camera.RGB: 1
+
+# Close/Far threshold. Baseline times.
+ThDepth: 40.0
+
+#--------------------------------------------------------------------------------------------
+# IMU Parameters (WIT IMU)
+#--------------------------------------------------------------------------------------------
+
+# IMU noise characteristics (需要通过Allan方差标定获得)
+# 使用 camera_imu_calibration.py 进行标定
+# 以下为参考值，请使用实际标定结果
+
+# 陀螺仪随机游走噪声 (rad/s/√Hz)
+IMU.NoiseGyro: 0.01
+
+# 加速度计随机游走噪声 (m/s²/√Hz)
+IMU.NoiseAcc: 0.1
+
+# 陀螺仪偏置随机游走 (rad/s²/√Hz)
+IMU.GyroWalk: 0.0001
+
+# 加速度计偏置随机游走 (m/s³/√Hz)
+IMU.AccWalk: 0.001
+
+# IMU采样频率 (Hz)
+# WIT IMU典型值: 50-200 Hz
+IMU.Frequency: 100.0
+
+# 加速度计测量范围 (m/s²)
+IMU.AccRange: 156.8  # ±16g = ±156.8 m/s²
+
+# 陀螺仪测量范围 (rad/s)
+IMU.GyroRange: 34.9  # ±2000°/s = ±34.9 rad/s
+
+#--------------------------------------------------------------------------------------------
+# Camera-IMU Extrinsic Parameters
+#--------------------------------------------------------------------------------------------
+
+# 从IMU坐标系到左相机坐标系的变换矩阵 T_cam_imu
+# 需要根据实际硬件安装情况调整
+# 
+# 坐标系定义:
+#   相机坐标系: X右, Y下, Z前 (OpenCV标准)
+#   IMU坐标系: 根据IMU安装方向定义
+#
+# 如果IMU和相机坐标系对齐（理想情况）:
+IMU.T_b_c1: !!opencv-matrix
+  rows: 4
+  cols: 4
+  dt: f
+  data: [1.0, 0.0, 0.0, 0.0,
+         0.0, 1.0, 0.0, 0.0,
+         0.0, 0.0, 1.0, 0.0,
+         0.0, 0.0, 0.0, 1.0]
+
+# IMU预积分的时间窗口
+IMU.InsertKFsWhenLost: 1
+
+#--------------------------------------------------------------------------------------------
+# ORB Parameters
+#--------------------------------------------------------------------------------------------
+
+# ORB Extractor: Number of features per image
+ORBextractor.nFeatures: 1000
+
+# ORB Extractor: Scale factor between levels in the scale pyramid
+ORBextractor.scaleFactor: 1.2
+
+# ORB Extractor: Number of levels in the scale pyramid
+ORBextractor.nLevels: 8
+
+# ORB Extractor: Fast threshold
+# Image is divided in a grid. At each cell FAST are extracted imposing a minimum response.
+# Firstly we impose iniThFAST. If no corners are detected we impose a lower value minThFAST
+ORBextractor.iniThFAST: 20
+ORBextractor.minThFAST: 7
+
+#--------------------------------------------------------------------------------------------
+# Viewer Parameters
+#--------------------------------------------------------------------------------------------
+
+Viewer.KeyFrameSize: 0.05
+Viewer.KeyFrameLineWidth: 1.0
+Viewer.GraphLineWidth: 0.9
+Viewer.PointSize: 2.0
+Viewer.CameraSize: 0.08
+Viewer.CameraLineWidth: 3.0
+Viewer.ViewpointX: 0.0
+Viewer.ViewpointY: -0.7
+Viewer.ViewpointZ: -1.8
+Viewer.ViewpointF: 500.0
+
+#--------------------------------------------------------------------------------------------
+# Map Parameters
+#--------------------------------------------------------------------------------------------
+
+# Map saving configuration
+Map.mapfile: "map.bin"
+
+# Loop closing
+LoopClosing.Active: 1
+
+# Local Mapping
+LocalMapping.LocalWindowSize: 20
+
+#--------------------------------------------------------------------------------------------
+# Other Parameters
+#--------------------------------------------------------------------------------------------
+
+# 初始化配置
+System.InitialTh: 200  # 初始化特征点数阈值
+
+# 跟踪丢失阈值
+System.LostTh: 15
+
+# 关键帧插入策略
+KeyFrame.maxFrames: 20
+KeyFrame.minFrames: 0

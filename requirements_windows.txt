@@ -1,0 +1,8 @@
+opencv-python>=4.8.0
+mediapipe>=0.10.0
+numpy>=1.24.0
+SpeechRecognition>=3.10.0
+PyAudio>=0.2.13
+pyserial>=3.5
+matplotlib>=3.5.0
+Pillow>=10.0.0
